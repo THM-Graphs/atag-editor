@@ -132,9 +132,6 @@ const sidebars = ref<Record<string, SidebarConfig>>({
 });
 
 const activeResizer = ref<string>('');
-const metadataRef = ref(null);
-const labelInputRef = ref(null);
-const editorRef = ref<HTMLDivElement>(null);
 
 // TODO: Annotations structure has changed, overhaul all methods inside
 async function handleSaveChanges(): Promise<void> {
