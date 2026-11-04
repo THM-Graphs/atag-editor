@@ -1,5 +1,8 @@
 # Web-based Editor for texts using the [Applied Text as Graph](https://git.thm.de/aksz15/atag) concept
 
+> [!NOTE]
+> This repository contains the previous version of the editor. Active development has moved to **[Miso](https://github.com/RAMEN-Suite/miso)**, now part of the **[RAMEN Suite](https://github.com/RAMEN-Suite)** software stack.
+
 ## Demo
 
 The static page demonstrates the editor core functionalities:
