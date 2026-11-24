@@ -1,0 +1,38 @@
+# Runs the production build locally (no TLS, no basic auth, just the architecture).
+services:
+  ## Plain HTTP proxy that routes / to the frontend and /api to the backend
+  proxy:
+    image: nginx:alpine
+    volumes:
+      - ./nginx/nginx.local.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - '8000:80'
+    depends_on:
+      - frontend
+      - backend
+
+  ## Nginx Frontend that serves static files (built from the prod Dockerfile)
+  frontend:
+    build:
+      context: ./client
+      dockerfile: Dockerfile.prod
+
+  ## NodeJS-Express Backend (built from the prod Dockerfile)
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile.prod
+    env_file: .env
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./config/:/app/config:ro
+    depends_on:
+      neo4j:
+        condition: service_healthy
+
+  # Neo4j Database (same definition and data as the dev setup)
+  neo4j:
+    extends:
+      file: docker-compose.yml
+      service: neo4j
