@@ -126,6 +126,13 @@
             "required": true,
             "editable": true,
             "visible": true
+          },
+          {
+            "name": "originalText",
+            "type": "string",
+            "required": false,
+            "editable": true,
+            "visible": true
           }
         ]
       },
@@ -143,6 +150,13 @@
             "required": true,
             "editable": true,
             "visible": true
+          },
+          {
+            "name": "originalText",
+            "type": "string",
+            "required": false,
+            "editable": true,
+            "visible": true
           }
         ]
       },
@@ -151,7 +165,16 @@
         "category": "edition",
         "defaultSelected": true,
         "isZeroPoint": true,
-        "hasAdditionalTexts": true
+        "hasAdditionalTexts": true,
+        "properties": [
+          {
+            "name": "originalText",
+            "type": "string",
+            "required": false,
+            "editable": true,
+            "visible": true
+          }
+        ]
       },
       {
         "type": "unclear",
@@ -172,7 +195,16 @@
         "category": "edition",
         "defaultSelected": true,
         "isZeroPoint": false,
-        "hasAdditionalTexts": true
+        "hasAdditionalTexts": true,
+        "properties": [
+          {
+            "name": "originalText",
+            "type": "string",
+            "required": false,
+            "editable": true,
+            "visible": true
+          }
+        ]
       },
       {
         "type": "additionLaterHand",
@@ -252,7 +284,16 @@
         "category": "project",
         "defaultSelected": true,
         "isZeroPoint": false,
-        "hasAdditionalTexts": true
+        "hasAdditionalTexts": true,
+        "properties": [
+          {
+            "name": "originalText",
+            "type": "string",
+            "required": false,
+            "editable": true,
+            "visible": true
+          }
+        ]
       },
       {
         "type": "sic",
@@ -283,6 +324,13 @@
             "template": "textarea",
             "required": false,
             "editable": false,
+            "visible": true
+          },
+          {
+            "name": "originalText",
+            "type": "string",
+            "required": false,
+            "editable": true,
             "visible": true
           }
         ]
@@ -338,7 +386,16 @@
         "properties": []
       },
       {
-        "type": "selfReference",
+        "type": "biblePassage",
+        "category": "sources",
+        "defaultSelected": true,
+        "isZeroPoint": false,
+        "hasEntities": true,
+        "entityNodes": ["BiblePassage"],
+        "hasAdditionalTexts": true
+      },
+      {
+        "type": "literatureReference",
         "category": "sources",
         "defaultSelected": true,
         "isZeroPoint": false,
@@ -356,16 +413,7 @@
         ]
       },
       {
-        "type": "biblePassage",
-        "category": "sources",
-        "defaultSelected": true,
-        "isZeroPoint": false,
-        "hasEntities": true,
-        "entityNodes": ["BiblePassage"],
-        "hasAdditionalTexts": true
-      },
-      {
-        "type": "literatureReference",
+        "type": "selfReference",
         "category": "sources",
         "defaultSelected": true,
         "isZeroPoint": false,
@@ -400,15 +448,7 @@
           "visible": true
         }
       ],
-      "base": [
-        {
-          "name": "originalText",
-          "type": "string",
-          "required": false,
-          "editable": true,
-          "visible": true
-        }
-      ]
+      "base": []
     },
     "entities": [
       {
