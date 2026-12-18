@@ -24,6 +24,9 @@ RUN npm run build
 # Build nginx image to serve bundle
 FROM nginx:alpine AS production
 
+# Apply latest security patches to OS packages
+RUN apk upgrade --no-cache
+
 # Copy nginx config
 COPY /nginx.conf /etc/nginx/nginx.conf
 

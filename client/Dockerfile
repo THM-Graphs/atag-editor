@@ -1,5 +1,8 @@
 FROM node:26-alpine
 
+# Apply latest security patches to OS packages
+RUN apk upgrade --no-cache
+
 # Set working directory
 WORKDIR /app
 
